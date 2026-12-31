@@ -1,0 +1,6 @@
+workspace/
+*.tmp
+*.log
+newcopy.txt
+student.txt
+teacher.txt
