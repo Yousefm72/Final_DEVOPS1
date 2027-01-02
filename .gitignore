@@ -4,3 +4,7 @@ workspace/
 newcopy.txt
 student.txt
 teacher.txt
+data/
+backups/
+*.tar.gz
+*.log
