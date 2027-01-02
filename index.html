@@ -7,203 +7,54 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header">
-        <p class="eyebrow">פרויקט DevOps 1</p>
+    <header class="page-header">
         <h1>מערכת לניהול קבצים ותיקיות באמצעות Bash ו-Git</h1>
-        <p class="subtitle">תפריט ניהול קבצים בסגנון מערכת Bash, עם ממשק אינטראקטיבי בדפדפן</p>
-        <nav class="site-nav" aria-label="ניווט ראשי">
-            <a href="index.html" aria-current="page">המערכת</a>
-            <a href="tutorials.html">מדריכים</a>
-        </nav>
+        <p class="subtitle">תפריט אינטראקטיבי לניהול קבצים, תיקיות, גיבוי ושחזור</p>
     </header>
 
     <main class="layout">
-        <section class="panel menu-panel" aria-labelledby="menu-title">
-            <h2 id="menu-title">תפריט ראשי</h2>
-            <p class="menu-caption">FILE MANAGEMENT SYSTEM</p>
-            <nav class="menu" aria-label="תפריט פעולות">
-                <button type="button" class="menu-item" data-action="mkdir" aria-describedby="tip-mkdir">
-                    <span class="menu-num">1</span>
-                    <span class="menu-text">
-                        <span>יצירת תיקייה</span>
-                        <small>Create a directory</small>
-                    </span>
-                    <span class="tooltip" id="tip-mkdir" role="tooltip">
-                        <code>mkdir -- <strong class="cmd-operand">"directory_name"</strong></code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>mkdir -- <strong class="cmd-operand">"students"</strong></code>
-                        <span class="tooltip-he">יוצר תיקייה חדשה במרחב העבודה.</span>
-                        <span class="tooltip-en">Creates a new directory in the workspace.</span>
-                    </span>
-                </button>
-                <button type="button" class="menu-item" data-action="touch" aria-describedby="tip-touch">
-                    <span class="menu-num">2</span>
-                    <span class="menu-text">
-                        <span>יצירת קובץ</span>
-                        <small>Create a file</small>
-                    </span>
-                    <span class="tooltip" id="tip-touch" role="tooltip">
-                        <code>touch -- <strong class="cmd-operand">"file_name"</strong></code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>touch -- <strong class="cmd-operand">"student.txt"</strong>
-touch -- <strong class="cmd-operand">"teacher.txt"</strong></code>
-                        <span class="tooltip-he">יוצר קובץ ריק חדש במרחב העבודה.</span>
-                        <span class="tooltip-en">Creates a new empty file in the workspace.</span>
-                    </span>
-                </button>
-                <button type="button" class="menu-item" data-action="list" aria-describedby="tip-list">
-                    <span class="menu-num">3</span>
-                    <span class="menu-text">
-                        <span>הצגת קבצים</span>
-                        <small>Display files</small>
-                    </span>
-                    <span class="tooltip" id="tip-list" role="tooltip">
-                        <code>ls -lah</code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>ls -lah</code>
-                        <span class="tooltip-he">מציג את כל הקבצים והתיקיות במרחב העבודה.</span>
-                        <span class="tooltip-en">Lists all files and directories in the workspace.</span>
-                    </span>
-                </button>
-                <button type="button" class="menu-item" data-action="search" aria-describedby="tip-search">
-                    <span class="menu-num">4</span>
-                    <span class="menu-text">
-                        <span>חיפוש קובץ</span>
-                        <small>Search for a file</small>
-                    </span>
-                    <span class="tooltip" id="tip-search" role="tooltip">
-                        <code>[[ -f <strong class="cmd-operand">"$filename"</strong> ]]</code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>[[ -f <strong class="cmd-operand">"student.txt"</strong> ]]</code>
-                        <span class="tooltip-he">בודק אם הקובץ קיים במרחב העבודה.</span>
-                        <span class="tooltip-en">Checks whether the file exists in the workspace.</span>
-                    </span>
-                </button>
-                <button type="button" class="menu-item" data-action="copy" aria-describedby="tip-copy">
-                    <span class="menu-num">5</span>
-                    <span class="menu-text">
-                        <span>העתקת קובץ</span>
-                        <small>Copy a file</small>
-                    </span>
-                    <span class="tooltip" id="tip-copy" role="tooltip">
-                        <code>cp -- <strong class="cmd-operand">"source"</strong> <strong class="cmd-operand">"destination"</strong></code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>cp -- <strong class="cmd-operand">"student.txt"</strong> <strong class="cmd-operand">"newcopy.txt"</strong></code>
-                        <span class="tooltip-he">מעתיק קובץ קיים לשם חדש.</span>
-                        <span class="tooltip-en">Copies an existing file to a new name.</span>
-                    </span>
-                </button>
-                <button type="button" class="menu-item" data-action="rename" aria-describedby="tip-rename">
-                    <span class="menu-num">6</span>
-                    <span class="menu-text">
-                        <span>שינוי שם קובץ</span>
-                        <small>Rename a file</small>
-                    </span>
-                    <span class="tooltip" id="tip-rename" role="tooltip">
-                        <code>mv -- <strong class="cmd-operand">"old_name"</strong> <strong class="cmd-operand">"new_name"</strong></code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>mv -- <strong class="cmd-operand">"student.txt"</strong> <strong class="cmd-operand">"teacher.txt"</strong></code>
-                        <span class="tooltip-he">משנה את שם הקובץ במרחב העבודה.</span>
-                        <span class="tooltip-en">Renames a file in the workspace.</span>
-                    </span>
-                </button>
-                <button type="button" class="menu-item" data-action="delete" aria-describedby="tip-delete">
-                    <span class="menu-num">7</span>
-                    <span class="menu-text">
-                        <span>מחיקת קובץ</span>
-                        <small>Delete a file</small>
-                    </span>
-                    <span class="tooltip" id="tip-delete" role="tooltip">
-                        <code>rm -- <strong class="cmd-operand">"file_name"</strong></code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>rm -- <strong class="cmd-operand">"newcopy.txt"</strong></code>
-                        <span class="tooltip-he">מוחק קובץ לאחר אישור המשתמש.</span>
-                        <span class="tooltip-en">Deletes a file after user confirmation.</span>
-                    </span>
-                </button>
-                <button type="button" class="menu-item" data-action="count" aria-describedby="tip-count">
-                    <span class="menu-num">8</span>
-                    <span class="menu-text">
-                        <span>ספירת קבצים</span>
-                        <small>Count files</small>
-                    </span>
-                    <span class="tooltip" id="tip-count" role="tooltip">
-                        <code>for file in <strong class="cmd-operand">"*"</strong>
-do
-  [[ -f <strong class="cmd-operand">"$file"</strong> ]]
-done</code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>count=0
-for file in <strong class="cmd-operand">"*"</strong>
-do
-  [[ -f <strong class="cmd-operand">"$file"</strong> ]] &amp;&amp; ((count++))
-done</code>
-                        <span class="tooltip-he">סופר רק קבצים רגילים, בלי תיקיות.</span>
-                        <span class="tooltip-en">Counts only regular files, not directories.</span>
-                    </span>
-                </button>
-                <button type="button" class="menu-item menu-exit" data-action="exit" aria-describedby="tip-exit">
-                    <span class="menu-num">0</span>
-                    <span class="menu-text">
-                        <span>יציאה</span>
-                        <small>Exit</small>
-                    </span>
-                    <span class="tooltip" id="tip-exit" role="tooltip">
-                        <code>break</code>
-                        <span class="tooltip-example-label">
-                            <span class="tooltip-he">דוגמה:</span>
-                            <span class="tooltip-en">Example:</span>
-                        </span>
-                        <code>break</code>
-                        <span class="tooltip-he">יוצא מהלולאה ומסיים את התוכנית.</span>
-                        <span class="tooltip-en">Breaks the loop and exits the program.</span>
-                    </span>
-                </button>
-            </nav>
-        </section>
-
-        <section class="panel work-panel">
-            <div id="action-view" class="action-view">
-                <h2 id="action-title">בחרו פעולה מהתפריט</h2>
-                <p id="action-help">הפעולות תואמות את תפריט הסקריפט <code>main.sh</code>.</p>
-                <form id="action-form" class="action-form" hidden></form>
-                <div id="file-list" class="file-list" hidden></div>
+        <section class="terminal-panel" aria-label="תפריט המערכת">
+            <div class="terminal-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="terminal-title">file-manager — bash</span>
             </div>
 
-            <div class="console" aria-live="polite">
-                <div class="console-header">פלט המערכת</div>
-                <pre id="console-output">ברוכים הבאים למערכת לניהול קבצים ותיקיות.</pre>
-            </div>
+            <div id="terminal-output" class="terminal-output" dir="ltr"></div>
+
+            <form id="choice-form" class="choice-form" dir="ltr">
+                <label for="choice-input" id="prompt-label">Enter your choice:</label>
+                <input
+                    id="choice-input"
+                    name="choice"
+                    type="text"
+                    autocomplete="off"
+                    autofocus
+                    spellcheck="false"
+                >
+                <button type="submit">Enter</button>
+            </form>
         </section>
+
+        <aside class="side-panel">
+            <h2>תפריט פעולות</h2>
+            <nav id="menu-buttons" class="menu-buttons" aria-label="בחירת פעולה"></nav>
+
+            <h2>קבצים ותיקיות</h2>
+            <ul id="file-tree" class="file-tree" dir="ltr"></ul>
+
+            <h2>מצב גיבוי</h2>
+            <p id="backup-status" class="backup-status" dir="ltr">No backup saved</p>
+        </aside>
     </main>
 
-    <footer class="site-footer">
-        <p>הממשק מדגים את תפריט ניהול הקבצים. הפעולות בפועל בשרת מתבצעות באמצעות Bash ו-Git.</p>
-    </footer>
+    <div id="menu-tooltip" class="menu-tooltip" role="tooltip" hidden>
+        <div class="tooltip-caption">Command</div>
+        <code id="tooltip-command" class="tooltip-command"></code>
+        <div class="tooltip-caption">Sample</div>
+        <code id="tooltip-sample" class="tooltip-sample"></code>
+    </div>
 
     <script src="script.js"></script>
 </body>

@@ -1,0 +1,422 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ניהול קבצים ב־Ubuntu</title><style>body{max-width:850px;margin:5% auto;padding:0 5%;font:18px/1.6 Arial;color:#17334a}h2{color:#08665f;border-top:3px solid #31bba6;padding-top:16px}pre{direction:ltr;text-align:left;background:#10293c;color:#efffff;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 monospace;border-radius:8px}@media print{pre{color:black;background:#eee}h2{break-after:avoid}}</style><h2>ניהול קבצים ותיקיות ב־Ubuntu</h2><p>פרויקט מעשי ב־Bash וב־Git • יוסף מסרי</p><p>המטרה היא לנהל קבצים דרך תפריט ולדעת להסביר כל שינוי בהיסטוריה. פקודות הטרמינל מוצגות משמאל לימין. מריצים אותן לפי הסדר בטרמינל אחד. בכל שלב מומלץ לצלם את הפקודה ואת התוצאה.</p><h2>01  הכנת הסביבה</h2><p>פתח טרמינל באמצעות Ctrl+Alt+T. ההורדה אמורה להיות בתיקיית Downloads. חלץ פעם אחת לתיקייה חדשה. אם התיקייה כבר קיימת בחר שם אחר.</p><pre>sudo apt update
+sudo apt install -y git unzip
+bash --version
+git --version
+mkdir ~/UbuntuLab &amp;&amp; cd ~/UbuntuLab
+unzip ~/Downloads/FileManager.zip
+cd FileManager
+ls -la
+bash -n manager.sh
+chmod +x manager.sh
+</pre><p>בדיקת התחביר אמורה להסתיים ללא פלט. לצפייה בקוד עם מספרי שורות השתמש בפקודה הבאה.</p><pre>cat -n manager.sh
+</pre><h2>02  יצירת מאגר מקומי</h2><p>החלף את כתובת הדוגמה בכתובת שלך. ההגדרות חלות במאגר הזה בלבד. הקובץ הריק ‎.gitkeep מאפשר ל־Git לשמור גם תיקייה ריקה.</p><pre>git init -b main
+git config user.name &quot;Yousef Masri&quot;
+git config user.email &quot;your-email@example.com&quot;
+mkdir data
+touch data/.gitkeep
+git add .
+git commit -m &quot;Initial file manager&quot;
+git status
+</pre><h2>03  הפעלת התפריט</h2><pre>./manager.sh
+</pre><p>הקלד כל ערך בשורה נפרדת ולחץ Enter. צור תיקייה, צור קובץ בתוכה, קרא אותו והצג את הרשימה. בחר 8 לשמירת נקודת גיבוי ואז 0 ליציאה.</p><pre>2
+school
+3
+school/test.txt
+Ubuntu
+4
+school/test.txt
+1
+8
+0
+</pre><p>כל שינוי בקבצים נשמר אוטומטית ב־commit. אפשרות 5 מעתיקה ואפשרות 6 מעבירה או משנה שם. בשתיהן מזינים מקור ואז יעד חדש מלא, למשל school/test.txt ואז school/copy.txt. אפשרות 10 מציגה את הגרף. הזן נתיבים יחסיים ללא הקידומת data. צור את תיקיית האב לפני יצירת קובץ.</p><pre>git branch -v
+git show backup:data/school/test.txt
+</pre><p>בגיבוי הראשון התוכנית מריצה את הפקודות הבאות. הן מובאות להסבר בלבד ואין להריץ אותן שוב.</p><pre>git switch -c backup
+git switch main
+</pre><p>בגיבוי חוזר התוכנית מקדמת את הענף רק אם ההיסטוריה מאפשרת זאת ללא פיצול. בחירה חוזרת ב־8 מחליפה את נקודת השחזור הנוכחית.</p><pre>git switch backup
+git merge --ff-only main
+git switch main
+</pre><h2>04  הדמיית מחיקה</h2><pre>./manager.sh
+</pre><p>הזן בתפריט את השורות הבאות. אל תעדכן את הגיבוי אחרי המחיקה.</p><pre>7
+school/test.txt
+DELETE
+0
+</pre><p>חזור לטרמינל ובדוק שהקובץ נמחק מ־main ועדיין קיים בגיבוי. האות D מציינת מחיקה.</p><pre>ls -la data/school
+git diff --name-status backup main -- data
+git show backup:data/school/test.txt
+</pre><h2>05  שחזור ומיזוג</h2><pre>./manager.sh
+</pre><p>הזן בתפריט את הערכים הבאים. השחזור מחליף את כל העץ data, כולל הסרת קבצים שנוספו מאז הגיבוי. לפני האישור מוצג סיכום ההבדלים.</p><pre>9
+RESTORE
+0
+</pre><p>אלה הפקודות שהתפריט מבצע בשחזור הראשון. אין צורך להריץ שוב. בשחזור חוזר התוכנית מקדמת תחילה את restore אל main באמצעות ‎--ff-only. אם אין שינוי בתוכן היא מדלגת על יצירת ה־commit.</p><pre>git switch -c restore
+git restore --source=backup --staged --worktree -- data
+git add -f -A -- data
+git commit -m &quot;Restore data from backup&quot;
+git switch main
+git merge --no-ff restore -m &quot;Merge restored data&quot;
+</pre><p>הענף restore מתחיל מהגרסה שאחרי המחיקה. הפקודה git restore מעתיקה את תוכן הגיבוי לתיקיית העבודה ולאזור ההכנה. המיזוג עם ‎--no-ff יוצר נקודת מיזוג שאפשר לזהות בגרף. מיזוג ישיר של backup לא היה מחזיר את הקובץ כי הגיבוי כבר מופיע בהיסטוריה של main.</p><p>הרץ את הבדיקות. צפוי להתקבל Ubuntu, אחריו קוד יציאה 0 שמעיד על תוכן זהה, ולבסוף גרף הענפים.</p><pre>cat data/school/test.txt
+git diff --exit-code backup main -- data
+echo $?
+git log --graph --oneline --decorate --all
+</pre><h2>06  תרגיל Rebase בפועל</h2><p>הרץ פעם אחת בטרמינל אחרי השחזור. צור ענף מקומי לעזרה והוסף בו קובץ. לאחר מכן הוסף קובץ אחר ב־main כדי ליצור שתי התפתחויות נפרדות.</p><pre>git switch -c feature-help
+echo &#x27;Run bash manager.sh&#x27; &gt; help.txt
+git add help.txt
+git commit -m &quot;Add help&quot;
+git switch main
+echo &#x27;Ubuntu project&#x27; &gt; notes.txt
+git add notes.txt
+git commit -m &quot;Add notes&quot;
+git log --oneline --graph --all --decorate
+</pre><p>צלם את הגרף לפני ואחרי. Rebase מחיל מחדש את השינוי של Add help מעל Add notes. מזהה ה־commit של Add help משתנה. בחרנו ענף מקומי נפרד כדי לשמור על נקודת הגיבוי ועל היסטוריית השחזור.</p><pre>git switch feature-help
+git rebase main
+git switch main
+git merge --ff-only feature-help
+git log --oneline --graph --all --decorate
+git status
+</pre><p>המיזוג האחרון מקדם את main ללא commit מיזוג נוסף. במקרה של התנגשות בזמן rebase אפשר לבדוק עם git status ולבטל באמצעות git rebase --abort. לחלופין מתקנים את הקובץ, מוסיפים אותו עם git add וממשיכים עם git rebase --continue.</p><h2>07  בדיקה אוטומטית ומגבלות</h2><pre>bash demo.sh
+</pre><p>הבדיקה יוצרת מאגר נפרד בתיקייה זמנית ומדפיסה את הנתיב בסיום ליד PASS. היא בודקת מחיקה, שחזור, תוכן ותרגיל rebase. מזהי הגרסאות ישתנו בין הרצות.</p><p>הפרויקט מיועד לקובצי תרגול מקומיים. ענף באותו דיסק אינו מגן מכשל דיסק. Git אינו משמר את כל הרשאות מערכת הקבצים. התפריט דורש סביבת עבודה נקייה ב־main וחוסם קישורים סמליים. אם שינית קובץ ידנית, בדוק את השינוי לפני שמירתו.</p><pre>git status
+git diff
+git add -- data
+git commit -m &quot;Save manual changes&quot;
+</pre><h2>נספח א • קוד התפריט המלא</h2><pre>#!/usr/bin/env bash
+set -eu
+cd -- &quot;$(dirname -- &quot;$0&quot;)&quot;
+export GIT_LITERAL_PATHSPECS=1
+
+# עבודה במאגר ייעודי בלבד
+[[ -d .git &amp;&amp; -d data &amp;&amp; ! -L data ]] || { echo &#x27;יש לאתחל את הפרויקט לפי המדריך&#x27;; exit 1; }
+
+ready() {
+    [[ $(git branch --show-current) == main &amp;&amp; -z $(git status --porcelain) ]] &amp;&amp;
+    [[ -z $(find data \( -type l -o -name .git \) -print -quit) ]] &amp;&amp;
+    [[ -z $(git ls-files -o -i --exclude-standard -- data) ]] &amp;&amp;
+    git var GIT_AUTHOR_IDENT &gt;/dev/null
+}
+# בדיקת נתיב יחסי, כולל שמות עם רווחים
+ask_path() {
+    read -rp &quot;$1 &quot; name
+    if [[ -z $name || $name == /* || /$name/ == */../* || /$name/ == */./* ||
+          /$name/ == *//* || /$name/ == */.git/* || $name == *&#x27;.gitkeep&#x27;* ||
+          $name == *&#x27;.gitignore&#x27;* || $name == *&#x27;.gitattributes&#x27;* ]]; then
+        echo &#x27;נתיב לא תקין&#x27;
+        return 1
+    fi
+    path=&quot;data/$name&quot;
+}
+save() {
+    git add -f -A -- data
+    if ! git diff --cached --quiet; then git commit -m &quot;$1&quot;; fi
+}
+advance() {
+    if git show-ref --verify --quiet &quot;refs/heads/$1&quot;; then
+        git merge-base --is-ancestor &quot;$1&quot; main || { echo &#x27;הענף התפצל. יש לבדוק את ההיסטוריה&#x27;; exit 1; }
+        git switch &quot;$1&quot;
+        git merge --ff-only main
+    else
+        git switch -c &quot;$1&quot;
+    fi
+}
+while true; do
+    echo &#x27;
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה&#x27;
+    read -rp &#x27;בחירה &gt; &#x27; op || break
+    case $op in
+        0) break ;;
+        1) find data -mindepth 1 ! -name .gitkeep -printf &#x27;%P\n&#x27;; continue ;;
+        10) git --no-pager log --graph --all --decorate --oneline; continue ;;
+        [2-9]) ;;
+        *) echo &#x27;בחירה שגויה&#x27;; continue ;;
+    esac
+    ready || { echo &#x27;בדוק ענף main, זהות Git, שינויים פתוחים, קישורים וקבצים מוחרגים&#x27;; continue; }
+    if (( op &lt; 8 )); then ask_path &#x27;נתיב יחסי בתוך data &gt;&#x27; || continue; fi
+    case $op in
+        2|3)
+            [[ ! -e $path &amp;&amp; -d $(dirname -- &quot;$path&quot;) ]] || { echo &#x27;השם תפוס או תיקיית האב חסרה&#x27;; continue; }
+            if [[ $op == 2 ]]; then
+                mkdir -- &quot;$path&quot;
+                touch &quot;$path/.gitkeep&quot;
+            else
+                read -rp &#x27;תוכן הקובץ &gt; &#x27; line
+                printf &#x27;%s\n&#x27; &quot;$line&quot; &gt; &quot;$path&quot;
+            fi
+            save &quot;Create $name&quot; ;;
+        4) if [[ -f $path ]]; then cat -- &quot;$path&quot;; else echo &#x27;הקובץ חסר&#x27;; fi ;;
+        5|6)
+            src=$path
+            ask_path &#x27;נתיב יעד חדש כולל השם &gt;&#x27; || continue
+            [[ -e $src &amp;&amp; ! -e $path &amp;&amp; -d $(dirname -- &quot;$path&quot;) &amp;&amp; $path != &quot;$src/&quot;* ]] ||
+                { echo &#x27;בדוק מקור ויעד&#x27;; continue; }
+            if [[ $op == 5 ]]; then cp -R -- &quot;$src&quot; &quot;$path&quot;; else mv -- &quot;$src&quot; &quot;$path&quot;; fi
+            save &quot;$src -&gt; $path&quot; ;;
+        7)
+            [[ -e $path ]] || { echo &#x27;הנתיב חסר&#x27;; continue; }
+            read -rp &quot;למחיקת $path וכל תוכנו הקלד DELETE &gt; &quot; answer
+            [[ $answer == DELETE ]] || continue
+            rm -r -- &quot;$path&quot;
+            save &quot;Delete $name&quot; ;;
+        8)
+            advance backup
+            git switch main
+            git log -1 --oneline backup ;;
+        9)
+            git show-ref --verify --quiet refs/heads/backup || { echo &#x27;אין גיבוי&#x27;; continue; }
+            git --no-pager diff --stat main backup -- data
+            read -rp &#x27;להחלפת כל תוכן data בגרסת הגיבוי הקלד RESTORE &gt; &#x27; answer
+            [[ $answer == RESTORE ]] || continue
+            advance restore
+            git restore --source=backup --staged --worktree -- data
+            save &#x27;Restore data from backup&#x27;
+            git switch main
+            git merge --no-ff restore -m &#x27;Merge restored data&#x27;
+            git diff --exit-code backup main -- data
+            echo &#x27;השחזור נבדק בהצלחה&#x27; ;;
+    esac
+done
+</pre><h2>נספח ב • קוד הבדיקה</h2><pre>#!/usr/bin/env bash
+set -eux
+cd &quot;$(dirname &quot;$0&quot;)&quot;
+tmp=$(mktemp -d)
+cp manager.sh &quot;$tmp&quot;
+cd &quot;$tmp&quot;
+git init -b main
+git config user.name Demo
+git config user.email demo@example.org
+mkdir data
+touch data/.gitkeep
+git add .
+git commit -m Init
+printf &#x27;%s\n&#x27; 2 school 3 school/test.txt Ubuntu 8 7 school/test.txt DELETE 0 | bash manager.sh
+test ! -e data/school/test.txt
+printf &#x27;%s\n&#x27; 9 RESTORE 4 school/test.txt 0 | bash manager.sh
+grep -Fx Ubuntu data/school/test.txt
+git diff --exit-code backup main -- data
+git switch -c feature-help
+echo &#x27;Run bash manager.sh&#x27; &gt; help.txt
+git add help.txt
+git commit -m &#x27;Add help&#x27;
+git switch main
+echo &#x27;Ubuntu project&#x27; &gt; notes.txt
+git add notes.txt
+git commit -m &#x27;Add notes&#x27;
+git log --oneline --graph --all --decorate
+git switch feature-help
+git rebase main
+git switch main
+git merge --ff-only feature-help
+git log --oneline --graph --all --decorate
+git status
+echo &quot;PASS $tmp&quot;
+</pre><h2>נספח ג • פלט ההרצה בפועל</h2><pre>++ dirname FileManager/demo.sh
++ cd FileManager
+++ mktemp -d
++ tmp=/tmp/tmp.GIYf7ibPz1
++ cp manager.sh /tmp/tmp.GIYf7ibPz1
++ cd /tmp/tmp.GIYf7ibPz1
++ git init -b main
+Initialized empty Git repository in /tmp/tmp.GIYf7ibPz1/.git/
++ git config user.name Demo
++ git config user.email demo@example.org
++ mkdir data
++ touch data/.gitkeep
++ git add .
++ git commit -m Init
+[main (root-commit) 49da00d] Init
+ 2 files changed, 104 insertions(+)
+ create mode 100644 data/.gitkeep
+ create mode 100755 manager.sh
++ printf &#x27;%s\n&#x27; 2 school 3 school/test.txt Ubuntu 8 7 school/test.txt DELETE 0
++ bash manager.sh
+
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה
+[main dbca525] Create school
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 data/school/.gitkeep
+
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה
+[main 05e6260] Create school/test.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 data/school/test.txt
+
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה
+Switched to a new branch &#x27;backup&#x27;
+Switched to branch &#x27;main&#x27;
+05e6260 Create school/test.txt
+
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה
+[main 6438cd0] Delete school/test.txt
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 data/school/test.txt
+
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה
++ test &#x27;!&#x27; -e data/school/test.txt
++ printf &#x27;%s\n&#x27; 9 RESTORE 4 school/test.txt 0
++ bash manager.sh
+
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה
+ data/school/test.txt | 1 +
+ 1 file changed, 1 insertion(+)
+Switched to a new branch &#x27;restore&#x27;
+[restore e58c0e3] Restore data from backup
+ 1 file changed, 1 insertion(+)
+ create mode 100644 data/school/test.txt
+Switched to branch &#x27;main&#x27;
+Merge made by the &#x27;ort&#x27; strategy.
+ data/school/test.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 data/school/test.txt
+השחזור נבדק בהצלחה
+
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה
+Ubuntu
+
+1  הצגת קבצים ותיקיות
+2  יצירת תיקייה
+3  יצירת קובץ עם תוכן
+4  קריאת קובץ
+5  העתקה
+6  העברה או שינוי שם
+7  מחיקה
+8  עדכון הגיבוי
+9  שחזור מלא מהגיבוי
+10 היסטוריית Git
+0  יציאה
++ grep -Fx Ubuntu data/school/test.txt
+Ubuntu
++ git diff --exit-code backup main -- data
++ git switch -c feature-help
+Switched to a new branch &#x27;feature-help&#x27;
++ echo &#x27;Run bash manager.sh&#x27;
++ git add help.txt
++ git commit -m &#x27;Add help&#x27;
+[feature-help 44c3182] Add help
+ 1 file changed, 1 insertion(+)
+ create mode 100644 help.txt
++ git switch main
+Switched to branch &#x27;main&#x27;
++ echo &#x27;Ubuntu project&#x27;
++ git add notes.txt
++ git commit -m &#x27;Add notes&#x27;
+[main 5faa7da] Add notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
++ git log --oneline --graph --all --decorate
+* 44c3182 (feature-help) Add help
+| * 5faa7da (HEAD -&gt; main) Add notes
+|/  
+*   41894c0 Merge restored data
+|\  
+| * e58c0e3 (restore) Restore data from backup
+|/  
+* 6438cd0 Delete school/test.txt
+* 05e6260 (backup) Create school/test.txt
+* dbca525 Create school
+* 49da00d Init
++ git switch feature-help
+Switched to branch &#x27;feature-help&#x27;
++ git rebase main
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/feature-help.
++ git switch main
+Switched to branch &#x27;main&#x27;
++ git merge --ff-only feature-help
+Updating 5faa7da..ed5fba5
+Fast-forward
+ help.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 help.txt
++ git log --oneline --graph --all --decorate
+* ed5fba5 (HEAD -&gt; main, feature-help) Add help
+* 5faa7da Add notes
+*   41894c0 Merge restored data
+|\  
+| * e58c0e3 (restore) Restore data from backup
+|/  
+* 6438cd0 Delete school/test.txt
+* 05e6260 (backup) Create school/test.txt
+* dbca525 Create school
+* 49da00d Init
++ git status
+On branch main
+nothing to commit, working tree clean
++ echo &#x27;PASS /tmp/tmp.GIYf7ibPz1&#x27;
+PASS /tmp/tmp.GIYf7ibPz1
+</pre></html>

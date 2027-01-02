@@ -1,530 +1,304 @@
 :root {
-    --bg: #0f172a;
-    --bg-soft: #1e293b;
-    --panel: #ffffff;
-    --text: #0f172a;
-    --muted: #475569;
-    --line: #dbe3ef;
-    --accent: #0f766e;
-    --accent-dark: #115e59;
-    --danger: #b91c1c;
-    --console-bg: #020617;
-    --console-text: #d1fae5;
-    --shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    --bg: #0b1220;
+    --panel: #121a2b;
+    --panel-border: #243049;
+    --text: #e8eef8;
+    --muted: #9aabc4;
+    --accent: #3dd6c6;
+    --accent-dark: #1f8f84;
+    --terminal-bg: #071018;
+    --terminal-text: #d7ffe9;
+    --danger: #ff6b6b;
+    --ok: #7dffb3;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
 * {
     box-sizing: border-box;
 }
 
-html,
 body {
     margin: 0;
-    min-height: 100%;
-}
-
-body {
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
     background:
-        radial-gradient(circle at top right, rgba(45, 212, 191, 0.18), transparent 32%),
-        linear-gradient(180deg, #0b1220 0%, #111827 42%, #e2e8f0 42%);
+        radial-gradient(circle at top right, #16324a 0%, transparent 40%),
+        var(--bg);
     color: var(--text);
 }
 
-.site-header,
-.site-footer,
-.layout,
-.tutorial-layout {
-    width: min(1100px, calc(100% - 32px));
-    margin-inline: auto;
+.page-header {
+    padding: 28px 24px 12px;
+    text-align: center;
 }
 
-.site-nav {
-    display: flex;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.site-nav a {
-    color: #e2e8f0;
-    text-decoration: none;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    border-radius: 999px;
-    padding: 7px 14px;
-}
-
-.site-nav a:hover,
-.site-nav a[aria-current="page"] {
-    background: #0f766e;
-    border-color: #0f766e;
-    color: #fff;
-}
-
-.site-header {
-    padding: 36px 0 28px;
-    color: #f8fafc;
-}
-
-.eyebrow {
+.page-header h1 {
     margin: 0 0 8px;
-    letter-spacing: 0.08em;
-    color: #5eead4;
-    font-size: 0.9rem;
-}
-
-.site-header h1 {
-    margin: 0;
-    font-size: clamp(1.45rem, 3vw, 2.4rem);
-    line-height: 1.35;
-    text-wrap: balance;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    color: var(--accent);
 }
 
 .subtitle {
-    margin: 12px 0 0;
-    color: #cbd5e1;
-    max-width: 46rem;
+    margin: 0;
+    color: var(--muted);
 }
 
 .layout {
     display: grid;
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.8fr);
     gap: 20px;
-    padding-bottom: 32px;
+    padding: 16px 24px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-.panel {
+.terminal-panel,
+.side-panel {
     background: var(--panel);
-    border-radius: 18px;
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
     box-shadow: var(--shadow);
-    padding: 22px;
-    overflow: visible;
 }
 
-.menu-panel h2,
-.action-view h2 {
-    margin: 0 0 8px;
-}
-
-.menu-caption {
-    margin: 0 0 16px;
-    color: var(--muted);
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 0.85rem;
-}
-
-.menu {
+.terminal-panel {
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    height: min(78vh, 760px);
+    min-height: 560px;
 }
 
-.menu-item {
-    position: relative;
+.terminal-bar {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: 100%;
-    border: 1px solid var(--line);
-    background: #f8fafc;
-    color: var(--text);
-    border-radius: 12px;
-    padding: 11px 12px;
-    font: inherit;
-    cursor: pointer;
-    text-align: right;
-    transition: 0.15s ease;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #0e1626;
+    border-bottom: 1px solid var(--panel-border);
 }
 
-.menu-text {
-    display: grid;
-    gap: 2px;
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
 }
 
-.menu-text small {
+.red { background: #ff5f57; }
+.yellow { background: #febc2e; }
+.green { background: #28c840; }
+
+.terminal-title {
+    margin-inline-start: 8px;
     color: var(--muted);
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 0.78rem;
-}
-
-.menu-item:hover,
-.menu-item:focus-visible,
-.menu-item.is-active {
-    border-color: var(--accent);
-    background: #ecfdf5;
-    outline: none;
-}
-
-.menu-num {
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-    flex: 0 0 auto;
-}
-
-.menu-exit .menu-num {
-    background: var(--danger);
-}
-
-.tooltip {
-    position: absolute;
-    top: 50%;
-    right: calc(100% + 12px);
-    z-index: 20;
-    display: grid;
-    gap: 6px;
-    width: max-content;
-    max-width: 380px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: #0f172a;
-    color: #f8fafc;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
-    text-align: right;
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-50%) translateX(6px);
-    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
-}
-
-.tooltip::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    border: 7px solid transparent;
-    border-left-color: #0f172a;
-    transform: translateY(-50%);
-}
-
-.tooltip code {
-    display: block;
+    font-size: 0.9rem;
     direction: ltr;
-    text-align: left;
-    color: #5eead4;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 0.82rem;
+}
+
+.terminal-output {
+    flex: 1;
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--terminal-bg);
+    color: var(--terminal-text);
+    font: 15px/1.55 "Cascadia Code", "Consolas", monospace;
+    overflow: auto;
+    min-height: 0;
+}
+
+.terminal-line,
+.terminal-menu-item {
     white-space: pre-wrap;
 }
 
-.tooltip code .cmd-operand {
-    color: #ef4444;
-    font-weight: 700;
+.terminal-menu-item {
+    cursor: help;
+    width: fit-content;
+    max-width: 100%;
 }
 
-.tooltip-he,
-.tooltip-en {
-    display: block;
-    font-size: 0.85rem;
-    line-height: 1.4;
+.terminal-menu-item:hover,
+.terminal-menu-item:focus {
+    color: #ffffff;
+    text-decoration: underline;
 }
 
-.tooltip-he {
-    color: #e2e8f0;
-    direction: rtl;
-    text-align: right;
-}
-
-.tooltip-en {
-    color: #cbd5e1;
-    direction: ltr;
-    text-align: left;
-}
-
-.tooltip-example-label {
+.choice-form {
     display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 2px;
-    padding-top: 6px;
-    border-top: 1px solid rgba(148, 163, 184, 0.28);
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #0e1626;
+    border-top: 1px solid var(--panel-border);
 }
 
-.tooltip-example-label .tooltip-he,
-.tooltip-example-label .tooltip-en {
-    color: #94a3b8;
-    font-size: 0.78rem;
+.choice-form label {
+    color: var(--accent);
+    font-family: "Cascadia Code", "Consolas", monospace;
+    white-space: nowrap;
 }
 
-.menu-item:hover .tooltip,
-.menu-item:focus-visible .tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(-50%) translateX(0);
+.choice-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    background: #071018;
+    color: var(--text);
+    font: 15px "Cascadia Code", "Consolas", monospace;
 }
 
-.action-view p {
-    color: var(--muted);
+.choice-form input:focus {
+    outline: 2px solid var(--accent-dark);
 }
 
-.action-form {
-    display: grid;
-    gap: 12px;
-    margin: 18px 0;
-}
-
-.action-form label {
-    display: grid;
-    gap: 6px;
+.choice-form button,
+.menu-buttons button {
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent-dark);
+    color: white;
+    cursor: pointer;
     font-weight: 600;
 }
 
-.action-form input {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font: inherit;
-}
-
-.form-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.btn {
-    border: 0;
-    border-radius: 10px;
+.choice-form button {
     padding: 10px 16px;
-    font: inherit;
-    cursor: pointer;
 }
 
-.btn-primary {
+.choice-form button:hover,
+.menu-buttons button:hover {
     background: var(--accent);
-    color: #fff;
+    color: #06221f;
 }
 
-.btn-primary:hover {
-    background: var(--accent-dark);
+.side-panel {
+    padding: 18px;
 }
 
-.btn-secondary {
-    background: #e2e8f0;
-    color: var(--text);
+.side-panel h2 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    color: var(--accent);
 }
 
-.file-list {
-    margin-top: 8px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.file-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--line);
-}
-
-.file-row:last-child {
-    border-bottom: 0;
-}
-
-.file-type {
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.console {
+.side-panel h2:not(:first-child) {
     margin-top: 22px;
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--console-bg);
 }
 
-.console-header {
-    padding: 10px 14px;
-    background: #111827;
-    color: #99f6e4;
+.menu-buttons {
+    display: grid;
+    gap: 8px;
+}
+
+.menu-buttons button {
+    width: 100%;
+    padding: 9px 12px;
+    text-align: left;
+    direction: ltr;
+    background: #1a2740;
+}
+
+.file-tree {
+    list-style: none;
+    margin: 0;
+    padding: 10px 12px;
+    min-height: 120px;
+    max-height: 220px;
+    overflow: auto;
+    background: var(--terminal-bg);
+    border-radius: 10px;
+    font-family: "Cascadia Code", "Consolas", monospace;
     font-size: 0.9rem;
-}
-
-#console-output {
-    margin: 0;
-    min-height: 140px;
-    padding: 14px;
-    color: var(--console-text);
-    white-space: pre-wrap;
-    font-family: Consolas, "Courier New", monospace;
-    line-height: 1.6;
-}
-
-.site-footer {
-    padding: 0 0 28px;
-    color: #334155;
-}
-
-.tutorial-page {
-    background:
-        radial-gradient(circle at top right, rgba(45, 212, 191, 0.18), transparent 32%),
-        linear-gradient(180deg, #0b1220 0%, #111827 28%, #e2e8f0 28%);
-}
-
-.tutorial-layout {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 20px;
-    padding-bottom: 32px;
-    align-items: start;
-}
-
-.toc-panel {
-    position: sticky;
-    top: 16px;
-}
-
-.toc-panel h2,
-.tutorial-section h2 {
-    margin: 0 0 12px;
-}
-
-.toc {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.toc a {
-    color: var(--text);
-    text-decoration: none;
-    border-radius: 8px;
-    padding: 6px 8px;
-}
-
-.toc a:hover,
-.toc a.is-active {
-    background: #ecfdf5;
-    color: var(--accent-dark);
-}
-
-.tutorial-content {
-    display: grid;
-    gap: 16px;
-}
-
-.tutorial-section h3 {
-    margin: 18px 0 8px;
-}
-
-.tutorial-section p,
-.tutorial-section li {
-    line-height: 1.7;
-    color: #1e293b;
-}
-
-.tutorial-section ul,
-.tutorial-section ol {
-    margin: 0;
-    padding-inline-start: 1.3rem;
-}
-
-.tutorial-section code {
-    font-family: Consolas, "Courier New", monospace;
-    background: #f1f5f9;
-    border-radius: 6px;
-    padding: 1px 5px;
-}
-
-.tutorial-section pre {
-    margin: 12px 0;
-    padding: 14px;
-    border-radius: 12px;
-    background: #020617;
-    overflow-x: auto;
-}
-
-.tutorial-section pre code {
-    display: block;
     direction: ltr;
     text-align: left;
-    background: transparent;
-    color: #5eead4;
-    padding: 0;
-    white-space: pre-wrap;
 }
 
-.tutorial-section pre .cmd-operand {
-    color: #ef4444;
+.file-tree li {
+    padding: 3px 0;
+}
+
+.file-tree .empty {
+    color: var(--muted);
+}
+
+.backup-status {
+    margin: 0;
+    padding: 10px 12px;
+    background: var(--terminal-bg);
+    border-radius: 10px;
+    color: var(--muted);
+    direction: ltr;
+    text-align: right;
+}
+
+.backup-status span {
+    unicode-bidi: isolate;
+    direction: ltr;
+}
+
+.backup-status.ready {
+    color: var(--ok);
+}
+
+.menu-tooltip {
+    position: fixed;
+    z-index: 50;
+    min-width: 260px;
+    max-width: min(420px, calc(100vw - 24px));
+    padding: 12px 14px;
+    background: #0b1220;
+    border: 1px solid #3a4d6d;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    direction: ltr;
+    text-align: left;
+    pointer-events: none;
+}
+
+.tooltip-caption {
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.tooltip-command,
+.tooltip-sample {
+    display: block;
+    margin: 4px 0 10px;
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.tooltip-command {
+    color: #ff1a1a;
     font-weight: 700;
 }
 
-.table-wrap {
-    overflow-x: auto;
-}
-
-.tutorial-section table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.tutorial-section th,
-.tutorial-section td {
-    border-bottom: 1px solid var(--line);
-    padding: 10px 8px;
-    text-align: right;
-    vertical-align: top;
-}
-
-.version-card {
-    margin-top: 14px;
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: #f8fafc;
-}
-
-.result-line {
-    margin: 0;
-    font-family: Consolas, "Courier New", monospace;
-    color: #0f766e;
+.tooltip-sample {
+    margin-bottom: 0;
+    color: #d7ffe9;
 }
 
 @media (max-width: 860px) {
-    body {
-        background:
-            radial-gradient(circle at top right, rgba(45, 212, 191, 0.18), transparent 32%),
-            linear-gradient(180deg, #0b1220 0%, #111827 28%, #e2e8f0 28%);
-    }
-
-    .layout,
-    .tutorial-layout {
+    .layout {
         grid-template-columns: 1fr;
+        padding: 12px;
     }
 
-    .toc-panel {
-        position: static;
+    .terminal-panel {
+        height: 70vh;
+        min-height: 480px;
     }
 
-    .tooltip {
-        top: calc(100% + 8px);
-        right: 0;
-        left: 0;
-        width: auto;
-        max-width: none;
-        transform: translateY(-4px);
+    .choice-form {
+        flex-wrap: wrap;
     }
 
-    .tooltip::after {
-        top: auto;
-        bottom: 100%;
-        left: auto;
-        right: 22px;
-        border-left-color: transparent;
-        border-bottom-color: #0f172a;
-        transform: none;
-    }
-
-    .menu-item:hover .tooltip,
-    .menu-item:focus-visible .tooltip {
-        transform: translateY(0);
+    .choice-form input {
+        flex: 1 1 160px;
     }
 }
